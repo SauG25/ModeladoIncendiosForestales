@@ -1,0 +1,1214 @@
+\documentclass[10pt,spanish,aspectratio=169]{beamer}
+
+%============================================================
+% PRESENTACIÓN: INCENDIOS FORESTALES - IPN
+% Formato panorámico 16:9. Paleta: blanco, negro y guinda.
+% Compilar con pdfLaTeX. Colocar las figuras en ./imagenes/
+%============================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{pifont}
+\usepackage{adjustbox}
+\usepackage{multicol}
+
+\definecolor{IPNguinda}{HTML}{6C1D45}
+\definecolor{negro}{HTML}{171717}
+\definecolor{gris}{HTML}{707070}
+\definecolor{grisclaro}{HTML}{F2F2F2}
+\definecolor{linea}{HTML}{D6D6D6}
+
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.48cm,text margin right=0.48cm}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=negro}
+\setbeamercolor{frametitle}{fg=negro,bg=white}
+\setbeamerfont{normal text}{size=\small}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamercolor{itemize item}{fg=IPNguinda}
+\setbeamercolor{itemize subitem}{fg=gris}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\tiny\ding{110}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.15ex}{\tiny\ding{108}}}
+\setlength{\parskip}{2pt}
+
+% Rutas: se buscan figuras junto al .tex o en ./imagenes/
+\graphicspath{{./}{imagenes/}{../Reporte/}{Reporte/}}
+
+% Figura limitada por altura y ancho de columna
+\newcommand{\fig}[2][0.82\textheight]{%
+  \IfFileExists{#2}{\includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}}{%
+  \fbox{\parbox[c][0.25\textheight][c]{0.92\linewidth}{\centering
+  \color{gris}\small Falta incorporar la figura\\[2mm]\texttt{\detokenize{#2}}}}}}
+
+% Figura limitada solo por ancho (útil para figuras anchas de 2 paneles)
+\newcommand{\figw}[2][\linewidth]{%
+  \IfFileExists{#2}{\includegraphics[width=#1,keepaspectratio]{#2}}{%
+  \fbox{\parbox[c][0.25\textheight][c]{0.92\linewidth}{\centering
+  \color{gris}\small Falta incorporar la figura\\[2mm]\texttt{\detokenize{#2}}}}}}
+
+\newcommand{\LogoIPN}{%
+  \IfFileExists{imagenes/logoIPN.png}
+    {\includegraphics[height=0.62cm,keepaspectratio]{imagenes/logoIPN.png}}
+    {\IfFileExists{logoIPN.png}
+      {\includegraphics[height=0.62cm,keepaspectratio]{logoIPN.png}}
+      {{\color{IPNguinda}\bfseries IPN}}}}
+\newcommand{\clave}[1]{{\color{IPNguinda}\bfseries #1}}
+\newcommand{\nota}[1]{{\scriptsize\color{gris}#1}}
+\newcommand{\metric}[2]{\textbf{#1}\\[-1mm]\textcolor{IPNguinda}{#2}}
+
+\setbeamertemplate{frametitle}{
+  \vspace{0.08cm}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.66cm,dp=0.08cm,
+    leftskip=0.48cm,rightskip=0.48cm]{frametitle}
+    \makebox[\dimexpr\paperwidth-0.96cm\relax][s]{%
+      \parbox[c]{0.86\textwidth}{\usebeamerfont{frametitle}\insertframetitle}
+      \hfill\raisebox{-0.08cm}{\LogoIPN}}
+  \end{beamercolorbox}
+  {\color{negro}\hrule height 0.45pt}
+  \vspace{0.12cm}
+}
+\setbeamercolor{author in head/foot}{bg=IPNguinda,fg=white}
+\setbeamertemplate{footline}{
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.0ex,dp=1.0ex,
+    leftskip=0.48cm,rightskip=0.48cm]{author in head/foot}
+    \scriptsize\color{white}
+    \makebox[\dimexpr\paperwidth-0.96cm\relax][s]{%
+      \makebox[0.25\textwidth][l]{IPN -- UPIIT}
+      \makebox[0.50\textwidth][c]{Predicción de incendios forestales}
+      \makebox[0.25\textwidth][r]{\insertframenumber/\inserttotalframenumber}}
+  \end{beamercolorbox}
+}
+
+\title[Incendios forestales]{Predicción de hectáreas quemadas en incendios forestales del Estado de México mediante datos multimodales}
+\author[Espinosa, Quiroz y Rosete]{Saúl Gael Espinosa Tlatelpa \and Jessica Quiroz García \and Jimena Rosete Flores}
+\institute[IPN -- UPIIT]{Instituto Politécnico Nacional\\Unidad Profesional Interdisciplinaria de Ingeniería Campus Tlaxcala}
+\date{2026}
+
+\begin{document}
+
+%------------------------------------------------------------
+% 1. PORTADA
+%------------------------------------------------------------
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[IPNguinda] (current page.north west) rectangle ([yshift=-0.13cm]current page.north east);
+  \fill[IPNguinda] (current page.south west) rectangle ([yshift=0.10cm]current page.south east);
+\end{tikzpicture}
+\vspace{0.25cm}
+\begin{columns}[c]
+  \column{0.15\textwidth}\centering\LogoIPN
+  \column{0.70\textwidth}\centering
+  {\small\bfseries INSTITUTO POLITÉCNICO NACIONAL}\\[1mm]
+  {\footnotesize Unidad Profesional Interdisciplinaria de Ingeniería Campus Tlaxcala}\\[1mm]
+  {\scriptsize\color{gris}Proyecto de modelado predictivo}
+  \column{0.15\textwidth}\centering{\color{IPNguinda}\rule{1pt}{1.0cm}}
+\end{columns}
+\vspace{0.65cm}
+\begin{center}
+{\color{IPNguinda}\rule{1.7cm}{1.5pt}}\\[0.25cm]
+{\LARGE\bfseries Predicción de hectáreas quemadas}\\[1mm]
+{\Large\bfseries en incendios forestales del Estado de México}\\[2mm]
+{\normalsize mediante datos multimodales}\\[0.25cm]
+{\color{IPNguinda}\rule{1.7cm}{1.5pt}}
+\end{center}
+\vspace{0.55cm}
+\begin{center}
+{\small\bfseries Presentan}\\[2mm]
+{\footnotesize Saúl Gael Espinosa Tlatelpa \quad Jessica Quiroz García \quad Jimena Rosete Flores}\\[0.35cm]
+{\footnotesize Instituto Politécnico Nacional -- UPIIT}\\
+{\scriptsize Tlaxcala, México \hspace{4mm} 2026}
+\end{center}
+\end{frame}
+
+%------------------------------------------------------------
+% 3. FUENTES Y BASE
+%------------------------------------------------------------
+\begin{frame}{Fuentes de información}
+\begin{columns}[T]
+\column{0.49\textwidth}
+\begin{itemize}
+  \item \clave{CONAFOR}: registros de incendios, fechas, ubicación y superficie afectada.
+  \item \clave{NASA POWER}: variables meteorológicas diarias previas al incendio.
+  \item \clave{Google Earth Engine}: recortes multiespectrales Sentinel-2.
+  \item \clave{INEGI}: población municipal y claves geográficas.
+\end{itemize}
+\column{0.48\textwidth}
+\centering
+\fig[0.57\textheight]{A1_Arquitectura.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Integración y diseño de la base de datos}
+\begin{itemize}
+  \item Se diseñó un modelo entidad-relación antes de integrar las fuentes.
+  \item La base de modelado contempla seis entidades:
+  \begin{enumerate}
+    \item Incendios.
+    \item Climatología.
+    \item Diccionario de variables.
+    \item Daños.
+    \item Demografía.
+    \item Imágenes.
+  \end{enumerate}
+  \item Las tablas se relacionaron mediante identificadores de incendio y claves geográficas.
+  \item El diagrama completo se muestra en la siguiente diapositiva.
+\end{itemize}
+\end{frame}
+
+% ---- Diagrama ER en diapositiva propia para que se vea grande ----
+\begin{frame}{Diagrama entidad-relación de la base de modelado}
+\centering
+\includegraphics[width=0.78\textwidth,height=0.80\textheight,keepaspectratio]{A2_diagrama_er.png}
+
+\vspace{2mm}
+\nota{Las seis entidades se relacionan mediante identificadores de incendio y claves geográficas.}
+\end{frame}
+
+\begin{frame}{Cobertura y selección de registros}
+\begin{columns}[T]
+\column{0.31\textwidth}
+\centering
+{\Huge\bfseries 12,703}\\
+\small registros originales\\
+\nota{2015--2025}
+\column{0.31\textwidth}
+\centering
+{\Huge\bfseries 3,807}\\
+\small incendios seleccionados\\
+\nota{2022--2025}
+\column{0.31\textwidth}
+\centering
+{\Huge\bfseries 3,586}\\
+\small incendios válidos\\
+\nota{después de auditar imágenes}
+\end{columns}
+\vspace{0.5cm}
+\begin{block}{Unidad de análisis}
+Cada fila de la matriz final representa un incendio, identificado por su registro, fecha y ubicación.
+\end{block}
+\begin{itemize}
+  \item 3,011 registros seleccionados para el periodo 2022--2024.
+  \item 796 registros seleccionados para 2025.
+  \item Se excluyeron del modelado 221 imágenes inválidas; los registros se conservaron en la base para mantener trazabilidad.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+% 4. IMAGEN SATELITAL
+%------------------------------------------------------------
+\begin{frame}{Datos satelitales: Sentinel-2}
+\begin{columns}[T]
+\column{0.50\textwidth}
+\begin{itemize}
+  \item Se solicitó la imagen más reciente anterior a la fecha del incendio.
+  \item Ventana de búsqueda: 30 días.
+  \item Nubosidad global inferior a 30\,\%.
+  \item Cinco bandas: B4, B3, B2, B8 y B11.
+  \item Recorte de $128\times128$ píxeles, resolución de 10 m.
+  \item Archivo GeoTIFF multiespectral, no fotografía convencional.
+\end{itemize}
+\column{0.47\textwidth}
+\centering
+\fig[0.60\textheight]{A3_ejemplo.png}
+\end{columns}
+\nota{El recorte cubre aproximadamente 1.28 km por lado.}
+\end{frame}
+
+\begin{frame}{Auditoría y validación de imágenes}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{itemize}
+  \item Se revisó la calidad local de cada recorte.
+  \item Se identificaron nubes que cubrían el área de interés.
+  \item También se detectaron recortes vacíos con valores $-\infty$.
+  \item Los archivos originales no se borraron: se registró el motivo de invalidez.
+\end{itemize}
+\vspace{2mm}
+\begin{center}
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Resultado & Registros & \%\\
+\midrule
+Válidas & 3,586 & 94.2\\
+Nube local & 212 & --\\
+Recorte vacío & 9 & --\\
+Total excluido & 221 & 5.8\\
+\bottomrule
+\end{tabular}
+\end{center}
+\column{0.49\textwidth}
+\centering
+\figw{A7_ETL_imagenes.png}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+% 5. CLIMA Y PIVOTEO
+%------------------------------------------------------------
+\begin{frame}{Extracción de información climatológica}
+\begin{itemize}
+  \item NASA POWER proporcionó observaciones diarias para cada incendio.
+  \item Se consultaron los siete días anteriores: desde $t-7$ hasta $t-1$.
+  \item Se excluyó el día del incendio y cualquier fecha posterior para evitar fuga temporal.
+  \item Se obtuvieron 194,156 registros meteorológicos antes de la limpieza.
+\end{itemize}
+\vspace{1mm}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llr}
+\toprule
+Variable & Interpretación & Registros\\
+\midrule
+T2M & Temperatura del aire a 2 m & 26,649\\
+TSOIL6 & Temperatura del suelo & 26,649\\
+RH2M & Humedad relativa & 26,649\\
+GWETTOP & Humedad superficial del suelo & 26,649\\
+WS50M & Viento a 50 m & 26,649\\
+PRECTOTCORR & Precipitación corregida & 26,649\\
+EVPTRNS & Evapotranspiración & 26,649\\
+NDVI / NDMI & Índices de vegetación & 3,807 / 3,806\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Pivoteo de la ventana meteorológica}
+\begin{block}{Problema}
+Conservar siete rezagos de siete variables meteorológicas produciría 49 columnas altamente relacionadas para solo 3,586 incendios.
+\end{block}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Alternativa descartada: promedio simple}
+\begin{itemize}
+  \item Suaviza los picos de calor, viento o sequedad.
+  \item Puede ocultar condiciones extremas de la semana.
+\end{itemize}
+\textbf{Alternativa descartada: PCA sobre rezagos}
+\begin{itemize}
+  \item Reduce dimensión, pero dificulta interpretar físicamente cada componente.
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{Decisión}
+Resumir cada variable con un operador que represente su comportamiento físico durante $t-7$ a $t-1$.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Operadores de agregación y justificación}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l l X}
+\toprule
+Operador & Variables & Interpretación\\
+\midrule
+Máximo & \texttt{t2m\_max}, \texttt{tsoil6\_max}, \texttt{ws50m\_max} & Captura picos de calor del aire/suelo y viento fuerte.\\
+Mínimo & \texttt{rh2m\_min}, \texttt{gwettop\_min} & Representa los niveles mínimos de humedad relativa y del suelo.\\
+Suma & \texttt{prec\_sum} & Acumulado de lluvia; valores cercanos a cero indican una semana seca.\\
+Mediana & \texttt{evptrns\_med} & Resume la evapotranspiración típica y reduce sensibilidad a valores diarios extremos.\\
+Último previo $\leq3$ días & \texttt{ndvi}, \texttt{ndmi} & Verdor y humedad de la vegetación; se utiliza la observación disponible más cercana anterior.\\
+\bottomrule
+\end{tabularx}
+\vspace{2mm}
+\nota{La selección se apoyó en literatura de modelado de incendios y en la interpretación física de las variables.}
+\end{frame}
+
+\begin{frame}{Partición temporal y matriz final}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Separación cronológica}
+\begin{itemize}
+  \item Entrenamiento: 2022--2024.
+  \item Prueba: 2025.
+  \item La partición se hizo antes de estimar transformaciones y escalados.
+  \item El conjunto de prueba no intervino en la selección de hiperparámetros.
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{Matriz depurada}
+\begin{itemize}
+  \item 3,586 incendios.
+  \item 22 columnas de datos y trazabilidad.
+  \item 13 predictores iniciales.
+  \item Objetivo: $y_{\log}$.
+\end{itemize}
+\end{columns}
+\vspace{2mm}
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Conjunto & Periodo & Incendios\\
+\midrule
+Entrenamiento & 2022--2024 & 2,832\\
+Prueba & 2025 & 754\\
+\midrule
+Total & 2022--2025 & 3,586\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Predictores utilizados}
+\small
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{Climatología y vegetación (9)}
+\begin{itemize}
+  \item \texttt{t2m\_max}
+  \item \texttt{tsoil6\_max}
+  \item \texttt{rh2m\_min}
+  \item \texttt{gwettop\_min}
+  \item \texttt{ws50m\_max}
+  \item \texttt{prec\_sum}
+  \item \texttt{evptrns\_med}
+  \item \texttt{ndvi}
+  \item \texttt{ndmi}
+\end{itemize}
+\column{0.49\textwidth}
+\textbf{Demografía (1)}
+\begin{itemize}
+  \item \texttt{pob\_log} $=\log(1+\texttt{poblacion\_total})$
+\end{itemize}
+\textbf{Ubicación y estacionalidad (3)}
+\begin{itemize}
+  \item \texttt{latitud}
+  \item \texttt{longitud}
+  \item \texttt{mes}
+\end{itemize}
+\vspace{2mm}
+\textbf{Ajuste posterior para EDA/modelado}
+\begin{itemize}
+  \item Se eliminó \texttt{tsoil6\_max} por VIF.
+  \item \texttt{mes} se representó con seno y coseno.
+  \item Se mantuvieron 13 predictores finales.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+% 6. LIMPIEZA
+%------------------------------------------------------------
+\begin{frame}{Criterios de limpieza por entidad}
+\footnotesize
+\begin{tabularx}{\textwidth}{l X r}
+\toprule
+Entidad & Revisión / regla & Resultado\\
+\midrule
+Climatología & Centinelas $-999$, nulos, rangos físicos y fuga temporal & 0 afectados\\
+Climatología & Duplicados en precipitación & Eliminados en carga\\
+Daños & Hectáreas negativas, nulas o suma cero & 0 afectados\\
+Daños & Etiqueta duplicada ``06 a 10 Hectáreas'' & 112 estandarizados\\
+Demografía & Población $\leq0$, nulos o llaves duplicadas & 0 afectados\\
+Imágenes & Nubosidad local superior a 30\,\% & 212 excluidas\\
+Imágenes & Recortes vacíos ($-\infty$) & 9 excluidas\\
+Climatología & NDMI faltante & 1 valor; imputación en pipeline\\
+\bottomrule
+\end{tabularx}
+\vspace{2mm}
+\nota{Los valores atípicos no se eliminaron automáticamente: primero se distinguieron extremos reales de errores de captura.}
+\end{frame}
+
+\begin{frame}{Limpieza: climatología y daños}
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{Climatología}
+\begin{itemize}
+  \item Se inspeccionaron valores centinela, nulos, rangos y fechas.
+  \item No se encontraron valores fuera de rango físico ni fugas temporales.
+  \item Los boxplots mostraron valores extremos, pero se conservaron porque pueden ser meteorológicamente reales.
+\end{itemize}
+\column{0.49\textwidth}
+\textbf{Daños}
+\begin{itemize}
+  \item No hubo hectáreas negativas, nulas ni sumas iguales a cero.
+  \item Se corrigió una categoría duplicada: ``06 a 10'' a ``6 a 10 Hectáreas''.
+  \item 112 etiquetas normalizadas; 480 incendios consolidados en esa categoría.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Distribución de la superficie quemada}
+\begin{columns}[T]
+\column{0.43\textwidth}
+\begin{itemize}
+  \item Distribución con asimetría positiva extrema.
+  \item Mediana: 1.74 ha en el conjunto de registros descrito en la auditoría.
+  \item Máximo: 2,679.26 ha.
+  \item Más del 60\,\% afecta menos de 5 ha.
+  \item Los eventos extremos son reales y forman parte del fenómeno.
+\end{itemize}
+\column{0.54\textwidth}
+\centering
+\figw{A5_ETL_hectareas.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Por qué transformar la variable objetivo}
+\begin{columns}[T]
+\column{0.49\textwidth}
+\centering
+\figw{A5_ETL_hectareas.png}
+\column{0.48\textwidth}
+\[
+y_{\log}=\log(1+\texttt{total\_hectareas})
+\]
+\begin{itemize}
+  \item La asimetría de hectáreas crudas es 11.53.
+  \item Después de aplicar $\log(1+x)$, baja a 1.34.
+  \item La transformación reduce la influencia desproporcionada de los megaincendios.
+  \item Las métricas también se reportan en hectáreas para conservar interpretación práctica.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Demografía y validación espacial}
+\begin{columns}[T]
+\column{0.43\textwidth}
+\textbf{Demografía}
+\begin{itemize}
+  \item 744 registros íntegros.
+  \item 13 municipios superan el umbral IQR de 240 mil habitantes.
+  \item Ecatepec: 1.66 millones; Toluca: 950 mil.
+  \item Se conservaron por representar posibles zonas de interfaz urbano-forestal.
+\end{itemize}
+\textbf{Validación espacial}
+\begin{itemize}
+  \item 98\,\% de los 3,807 incendios cae dentro del contorno estatal.
+  \item 75 puntos fronterizos se conservaron: son incendios reales en los límites y la aparente salida se atribuye a la simplificación cartográfica.
+\end{itemize}
+\column{0.55\textwidth}
+\centering
+\figw{A6_ETL_mapa.png}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+% 7. EDA
+%------------------------------------------------------------
+\begin{frame}{Análisis exploratorio: distribuciones}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\begin{itemize}
+  \item Forma aproximadamente de campana: \texttt{t2m\_max}, NDVI y NDMI.
+  \item Cola derecha marcada: precipitación, evapotranspiración y viento.
+  \item Longitud y población presentan varios picos por diferencias regionales.
+  \item La mayor actividad se concentra en la temporada seca.
+\end{itemize}
+\column{0.55\textwidth}
+\centering
+\figw{A8_EDA_histogramas.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Transformaciones y preparación de predictores}
+\begin{itemize}
+  \item \texttt{ws50m\_max}, \texttt{prec\_sum} y \texttt{evptrns\_med}: transformación $\log(1+x)$ para reducir colas largas.
+  \item Mes: codificación cíclica mediante seno y coseno; diciembre queda próximo a enero.
+  \[
+  \texttt{mes\_sin}=\sin\left(\frac{2\pi\,mes}{12}\right),\qquad
+  \texttt{mes\_cos}=\cos\left(\frac{2\pi\,mes}{12}\right)
+  \]
+  \item Estandarización Z-score por las diferencias de escala entre variables.
+  \item Imputación por mediana calculada dentro del pipeline; en prueba faltaba un valor de NDMI.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Relación individual con la severidad}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\begin{itemize}
+  \item Ninguna correlación con $y_{\log}$ supera $|r|=0.18$.
+  \item La relación lineal individual es débil.
+  \item Temperatura presenta asociación positiva.
+  \item Humedad relativa y humedad del suelo presentan asociación negativa.
+  \item La severidad no depende de una sola variable.
+\end{itemize}
+\column{0.55\textwidth}
+\centering
+\figw{A9_EDA_Pearson.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Correlación entre predictores}
+\begin{columns}[T]
+\column{0.44\textwidth}
+\begin{itemize}
+  \item Ninguna pareja alcanza $|r|\geq0.80$.
+  \item Correlaciones relevantes:
+  \begin{itemize}
+    \item T2M y humedad superficial: $-0.63$.
+    \item Humedad superficial y evapotranspiración: $0.65$.
+    \item NDVI y NDMI: $0.67$.
+    \item Latitud y T2M: $-0.45$.
+  \end{itemize}
+  \item Las relaciones tienen interpretación física o geográfica.
+\end{itemize}
+\column{0.53\textwidth}
+\centering
+\figw{A10_Correlacion.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Diagnóstico de multicolinealidad: VIF}
+\begin{columns}[T]
+\column{0.43\textwidth}
+\begin{itemize}
+  \item Se calculó VIF después de transformar y estandarizar.
+  \item Escenario A: 14 columnas.
+  \item Tres variables superaron 5:
+  \begin{itemize}
+    \item T2M: 9.55.
+    \item TSOIL6: 6.02.
+    \item Mes coseno: 5.58.
+  \end{itemize}
+  \item Se eliminó TSOIL6 y se conservó T2M por su mayor relación con severidad.
+\end{itemize}
+\column{0.54\textwidth}
+\centering
+\figw{A11_EDA_VIF.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Severidad por cuartiles}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\begin{itemize}
+  \item Se dividió cada predictor en Q1--Q4.
+  \item Se comparó la distribución de $y_{\log}$ entre grupos.
+  \item La temperatura muestra mayor severidad en Q4.
+  \item Humedad relativa, humedad del suelo y evapotranspiración muestran mayor severidad en Q1.
+  \item La población presenta un patrón no lineal.
+\end{itemize}
+\column{0.55\textwidth}
+\centering
+\figw{A13_EDA_box_plotVariables.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Estabilidad temporal: entrenamiento frente a 2025}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\begin{itemize}
+  \item Se compararon las distribuciones con Kolmogorov--Smirnov.
+  \item La mayoría de variables presenta diferencias moderadas o pequeñas.
+  \item Mayores cambios:
+  \begin{itemize}
+    \item Evapotranspiración: DKS 0.230.
+    \item Viento: 0.195.
+    \item Mes: 0.154.
+    \item Precipitación: 0.141.
+  \end{itemize}
+  \item En 2025 hay más incendios en abril, más viento y mayor evapotranspiración alta.
+\end{itemize}
+\column{0.55\textwidth}
+\centering
+\figw{A14_EDA_Estabilidad.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Estacionalidad de los incendios}
+\begin{columns}[T]
+\column{0.43\textwidth}
+\begin{itemize}
+  \item Más del 90\,\% ocurre entre febrero y mayo.
+  \item Marzo: 943 incendios.
+  \item Abril: 708 incendios.
+  \item Entre julio y octubre no hay registros.
+  \item Los eventos superiores a 147 ha aparecen principalmente entre marzo y mayo.
+\end{itemize}
+\column{0.54\textwidth}
+\centering
+\figw{A12_eda_boxplots_mes.png}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+% 8. BASELINE Y DIAGNÓSTICOS
+%------------------------------------------------------------
+\begin{frame}{Modelos de referencia}
+\begin{block}{Propósito}
+Establecer un punto de comparación antes de entrenar modelos más complejos.
+\end{block}
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Modelo & MAE$_{\log}$ & RMSE$_{\log}$ & $R^2_{\log}$ & MAE$_{ha}$ & RMSE$_{ha}$\\
+\midrule
+Promedio & 1.0156 & 1.3124 & 0.0000 & 23.79 & 111.86\\
+Mediana & 0.9745 & 1.3648 & -0.0814 & 23.57 & 112.22\\
+OLS & \textbf{0.9629} & \textbf{1.2441} & \textbf{0.1014} & \textbf{23.49} & \textbf{111.05}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item OLS mejora ligeramente la referencia.
+  \item El $R^2$ de 0.1014 indica que la recta explica solo una fracción pequeña de la variación.
+  \item El error en hectáreas sigue siendo alto.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Diagnóstico de residuos de OLS}
+\begin{columns}[T]
+\column{0.43\textwidth}
+\begin{itemize}
+  \item La dispersión residual tiene forma de abanico: heterocedasticidad.
+  \item Breusch--Pagan: LM = 138.29; $p=4.62\times10^{-23}$.
+  \item LOWESS muestra una curvatura en U.
+  \item Q-Q presenta residuos estudentizados mayores a +4.
+  \item Jarque--Bera rechaza normalidad.
+\end{itemize}
+\column{0.54\textwidth}
+\centering
+\figw{A15_ols_residuos_qq.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Influencia: distancia de Cook y apalancamiento}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\begin{itemize}
+  \item Criterio de referencia: $D_i>4/n=0.0014$.
+  \item 145 incendios (5.12\,\%) superaron el umbral.
+  \item Distancia de Cook máxima: 0.0138.
+  \item Ningún punto domina por sí solo el ajuste.
+  \item Se identificaron incendios grandes con residuos positivos y observaciones con alto apalancamiento.
+\end{itemize}
+\column{0.55\textwidth}
+\centering
+\figw{A16_ols_distancia_cook.png}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+% 9. EXPERIMENTOS DE MODELADO
+%------------------------------------------------------------
+\begin{frame}{Diseño experimental del modelado}
+\begin{itemize}
+  \item Conjunto de entrenamiento: 2,832 incendios de 2022--2024.
+  \item Validación cruzada: KFold de 5 pliegues, semilla 42.
+  \item Imputación por mediana y estandarización dentro de cada pipeline.
+  \item El escalado y la imputación se ajustan únicamente con el subconjunto de entrenamiento de cada pliegue.
+  \item Se compararon modelos lineales, regularizados, robustos y basados en árboles.
+  \item La selección de hiperparámetros se realizó sin utilizar el conjunto 2025.
+\end{itemize}
+\begin{center}
+\[
+\text{Datos de entrenamiento}\rightarrow
+\text{CV (5 folds)}\rightarrow
+\text{selección}\rightarrow
+\text{ajuste final}\rightarrow
+\text{prueba 2025}
+\]
+\end{center}
+\end{frame}
+
+\begin{frame}{Experimento 1: OLS, Ridge y Lasso}
+\small
+\textbf{Pregunta experimental:} ¿la regularización mejora la regresión lineal?
+\begin{itemize}
+  \item OLS: regresión lineal ordinaria.
+  \item Ridge: penalización $L_2$, reduce magnitudes de coeficientes.
+  \item Lasso: penalización $L_1$, puede llevar coeficientes a cero.
+  \item Búsqueda de $\alpha$ minimizando RMSE$_{\log}$.
+  \item $\alpha_{\text{Ridge}}=39.442$; $\alpha_{\text{Lasso}}=0.0005$.
+\end{itemize}
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+Modelo & MAE$_{\log}$ & RMSE$_{\log}$ & $R^2_{\log}$ & RMSE$_{ha}$\\
+\midrule
+OLS & 0.9686 & 1.2510 & 0.0914 & 111.09\\
+Ridge & 0.9685 & 1.2509 & 0.0916 & 111.14\\
+Lasso & 0.9685 & 1.2510 & 0.0914 & 111.09\\
+\bottomrule
+\end{tabular}
+\end{center}
+\nota{Validación cruzada de cinco pliegues.}
+\end{frame}
+
+\begin{frame}{Interpretación del experimento lineal}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{itemize}
+  \item Ridge apenas modifica el resultado respecto a OLS.
+  \item Lasso no elimina ninguna variable.
+  \item La regularización no resuelve el bajo poder explicativo.
+  \item La limitación principal parece ser la forma lineal del modelo, no únicamente la colinealidad.
+\end{itemize}
+\column{0.49\textwidth}
+\centering
+\figw{A17_MDO_RL.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Experimento 2: regresión robusta}
+\textbf{Motivación:} los diagnósticos de OLS detectaron observaciones influyentes y residuos extremos.
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Huber}
+\begin{itemize}
+  \item Combina comportamiento cuadrático para residuos pequeños y lineal para grandes.
+  \item Reduce el peso de errores extremos.
+  \item Parámetros seleccionados: $\epsilon=1.1$, $\alpha=0.0001$.
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{RANSAC}
+\begin{itemize}
+  \item Ajusta modelos con subconjuntos y detecta observaciones que no siguen el patrón.
+  \item Umbral: 1.51 (1.5 veces MAD).
+  \item Máximo de 200 ensayos.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Resultados: Huber y RANSAC}
+\small
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Modelo & MAE$_{\log}$ & RMSE$_{\log}$ & $R^2_{\log}$ & MAE$_{ha}$ & RMSE$_{ha}$\\
+\midrule
+OLS & 0.9686 & 1.2510 & 0.0914 & 23.53 & 111.09\\
+Huber & 0.9396 & 1.2867 & 0.0388 & 23.38 & 111.76\\
+RANSAC & \textbf{0.9389} & 1.2839 & 0.0431 & \textbf{23.38} & 111.74\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Ambos reducen MAE$_{\log}$, pero empeoran RMSE$_{\log}$ y $R^2$.
+  \item RANSAC descartó 468 incendios (16.53\,\% del entrenamiento).
+  \item De los 145 casos influyentes de Cook, 138 fueron descartados por RANSAC.
+  \item Eliminar o reducir el peso de incendios grandes puede perjudicar la predicción de eventos extremos.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Efecto de la robustez sobre los coeficientes}
+\begin{columns}[T]
+\column{0.43\textwidth}
+\begin{itemize}
+  \item En RANSAC, el coeficiente de \texttt{t2m\_max} baja de 0.4432 (OLS) a 0.2775.
+  \item Las predicciones se concentran aproximadamente entre 0.6 y 2.6 en escala logarítmica.
+  \item Los modelos robustos describen mejor el incendio típico, pero pierden sensibilidad ante incendios grandes.
+\end{itemize}
+\column{0.54\textwidth}
+\centering
+\figw{A18_modelo_huber_ransac.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Experimento 3: Random Forest y XGBoost}
+\textbf{Motivación:} comprobar si las relaciones no lineales y las interacciones entre variables mejoran la estimación.
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{Random Forest}
+\begin{itemize}
+  \item 200 árboles.
+  \item Profundidad máxima: 14.
+  \item Mínimo por hoja: 2.
+  \item 80\,\% de variables por división.
+\end{itemize}
+\column{0.49\textwidth}
+\textbf{XGBoost}
+\begin{itemize}
+  \item 350 árboles.
+  \item Profundidad máxima: 6.
+  \item Tasa de aprendizaje: 0.02.
+  \item 70\,\% de muestras y 80\,\% de columnas por árbol.
+  \item Peso mínimo por hoja: 3.
+\end{itemize}
+\end{columns}
+\nota{Hiperparámetros buscados con RandomizedSearchCV: 20 iteraciones, semilla 42; métrica objetivo RMSE$_{\log}$.}
+\end{frame}
+
+\begin{frame}{Resultados: modelos basados en árboles}
+\small
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Modelo & MAE$_{\log}$ & RMSE$_{\log}$ & $R^2_{\log}$ & MAE$_{ha}$ & RMSE$_{ha}$\\
+\midrule
+OLS & 0.9686 & 1.2510 & 0.0914 & 23.53 & 111.09\\
+Random Forest & \textbf{0.8483} & \textbf{1.1153} & \textbf{0.2779} & \textbf{22.78} & 108.94\\
+XGBoost & 0.8507 & 1.1211 & 0.2703 & 22.89 & \textbf{108.77}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Random Forest alcanza casi tres veces el $R^2$ de OLS.
+  \item XGBoost queda muy cerca y obtiene el menor RMSE en hectáreas.
+  \item Los árboles capturan patrones que la regresión lineal no representa.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Importancia de variables en los modelos de árboles}
+\begin{columns}[T]
+\column{0.39\textwidth}
+\textbf{Random Forest}
+\begin{itemize}
+  \item Longitud: 0.1861.
+  \item Latitud: 0.1727.
+  \item Coordenadas juntas: 35.88\,\%.
+  \item T2M: 0.1099.
+  \item NDMI: 0.0832.
+  \item Población log: 0.0801.
+\end{itemize}
+\vspace{1mm}
+\textbf{XGBoost}
+\begin{itemize}
+  \item T2M: 0.1085.
+  \item Longitud: 0.1015.
+  \item Latitud: 0.0986.
+  \item Mes seno: 0.0912.
+  \item Mes coseno: 0.0829.
+\end{itemize}
+\column{0.59\textwidth}
+\centering
+\figw{A19_modelo_rf_xgboost.png}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+% 10. EVALUACIÓN FINAL
+%------------------------------------------------------------
+\begin{frame}{Evaluación final en el conjunto de prueba 2025}
+\begin{itemize}
+  \item Los ocho modelos se reentrenaron con todo el periodo 2022--2024.
+  \item Se evaluaron una sola vez en los 754 incendios de 2025.
+  \item El conjunto 2025 no se utilizó para ajustar hiperparámetros.
+  \item Se agregó la mediana como referencia.
+  \item La imputación del NDMI faltante y cualquier transformación se mantuvieron dentro del pipeline.
+\end{itemize}
+\begin{block}{Criterio de lectura}
+Se priorizan las métricas logarítmicas porque unos pocos incendios muy grandes dominan el error expresado directamente en hectáreas.
+\end{block}
+\end{frame}
+
+\begin{frame}{Comparación de los ocho modelos en 2025}
+\scriptsize
+\begin{center}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Modelo & MAE$_{\log}$ & RMSE$_{\log}$ & $R^2_{\log}$ & MAE$_{ha}$ & RMSE$_{ha}$\\
+\midrule
+Mediana & 1.0672 & 1.4220 & -0.1726 & 22.51 & 106.97\\
+OLS & 0.9683 & 1.2570 & 0.0836 & 21.94 & 106.07\\
+Ridge & 0.9667 & 1.2545 & 0.0872 & 21.93 & 106.08\\
+Lasso & 0.9680 & 1.2566 & 0.0842 & 21.94 & 106.07\\
+Huber & 1.0069 & 1.3421 & -0.0447 & 22.20 & 106.60\\
+RANSAC & 1.1019 & 1.4594 & -0.2352 & 22.46 & 106.50\\
+Random Forest & \textbf{0.8911} & \textbf{1.1476} & \textbf{0.2363} & \textbf{21.57} & 105.47\\
+XGBoost & 0.9108 & 1.1747 & 0.1998 & 21.67 & \textbf{105.38}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Random Forest obtiene el mejor resultado global en escala logarítmica.
+  \item XGBoost ocupa el segundo lugar.
+  \item Huber y RANSAC no generalizan bien a 2025.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lectura de los resultados en 2025}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\textbf{Modelos lineales}
+\begin{itemize}
+  \item OLS, Ridge y Lasso quedan entre $R^2=0.0836$ y 0.0872.
+  \item La regularización apenas cambia la generalización.
+\end{itemize}
+\textbf{Modelos robustos}
+\begin{itemize}
+  \item Huber: $R^2=-0.0447$.
+  \item RANSAC: $R^2=-0.2352$.
+  \item Los incendios grandes también aparecen en prueba; reducir su influencia perjudica.
+\end{itemize}
+\textbf{Árboles}
+\begin{itemize}
+  \item Random Forest: $R^2=0.2363$.
+  \item XGBoost: $R^2=0.1998$.
+\end{itemize}
+\column{0.56\textwidth}
+\centering
+\figw{A20_evaluacion_final_test_2025.png}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+% 11. EXPLICABILIDAD
+%------------------------------------------------------------
+\begin{frame}{¿Por qué aplicar explicabilidad?}
+\begin{itemize}
+  \item Random Forest fue el modelo con mejor desempeño en la prueba de 2025.
+  \item Sin embargo, el modelo no ofrece una explicación directa de cada predicción.
+  \item Se aplicaron métodos de interpretabilidad global y local para entender qué variables influyen en sus estimaciones.
+\end{itemize}
+\vspace{3mm}
+\begin{center}
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+Método & Alcance & Pregunta que responde\\
+\midrule
+SHAP & Global y local & ¿Cuánto aporta cada variable a la predicción?\\
+LIME & Local & ¿Qué reglas aproximan el comportamiento cerca de un caso?\\
+ICE & Local / dependencia & ¿Cómo cambia la predicción al variar una variable?\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{SHAP: fundamento del método}
+\begin{block}{SHapley Additive exPlanations}
+SHAP utiliza valores de Shapley de teoría de juegos para distribuir la diferencia entre la predicción y un valor base entre las variables de entrada.
+\end{block}
+\[
+f(x)=\phi_0+\sum_{j=1}^{p}\phi_j
+\]
+\begin{itemize}
+  \item $\phi_0$: valor base, asociado a la predicción promedio esperada.
+  \item $\phi_j$: contribución de la variable $j$ para una observación.
+  \item Contribución positiva: empuja la predicción por encima del valor base.
+  \item Contribución negativa: empuja la predicción por debajo del valor base.
+  \item El signo y la magnitud permiten explicar una predicción individual.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{SHAP: explicación global}
+\begin{columns}[T]
+\column{0.43\textwidth}
+\begin{itemize}
+  \item Se utilizó TreeExplainer sobre Random Forest.
+  \item Se analizaron los 754 incendios de 2025.
+  \item La importancia global se calculó con el promedio de $|\phi_j|$.
+  \item Las coordenadas tienen el mayor impacto promedio.
+\end{itemize}
+\column{0.54\textwidth}
+\centering
+\figw{A21_explicabilidad_shap_rf.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{SHAP global: variables con mayor impacto}
+\begin{center}
+\footnotesize
+\begin{tabular}{lr}
+\toprule
+Variable & Impacto global medio $|\phi_j|$\\
+\midrule
+Longitud & 0.2070\\
+Latitud & 0.1664\\
+T2M máximo & 0.1128\\
+Población log & 0.0841\\
+Humedad relativa mínima & 0.0649\\
+Evapotranspiración log & 0.0629\\
+Viento máximo log & 0.0474\\
+Mes seno & 0.0421\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Temperaturas altas y latitudes bajas (sur estatal) tienden a empujar la predicción hacia mayor severidad.
+  \item Humedad relativa baja y viento fuerte también contribuyen al aumento, aunque con menor impacto promedio.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{SHAP: explicación local del incendio 472}
+\begin{columns}[T]
+\column{0.45\textwidth}
+\textbf{Caso seleccionado}
+\begin{itemize}
+  \item Incendio con mayor severidad predicha por Random Forest en 2025.
+  \item Valor base: 1.8220 en escala logarítmica (5.18 ha).
+  \item Predicción: 5.9034 (365.27 ha).
+  \item Valor real: 4.4302 (82.95 ha).
+\end{itemize}
+\column{0.52\textwidth}
+\centering
+\figw{A21_explicabilidad_shap_rf.png}
+\end{columns}
+\nota{El ejemplo muestra cómo se construye una predicción; no representa un acierto del modelo. En este caso hubo sobreestimación.}
+\end{frame}
+
+\begin{frame}{Descomposición SHAP del incendio 472}
+\small
+\begin{center}
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Variable & Valor observado & Contribución SHAP\\
+\midrule
+T2M máximo & 31.53 & +1.8074\\
+Latitud & 18.5584 & +1.1325\\
+Longitud & -100.4127 & +0.6420\\
+Población log & 10.3243 & +0.1793\\
+Humedad relativa mínima & 43.01 & +0.0606\\
+Evapotranspiración log & 0.0000 & +0.0887\\
+Viento máximo log & 1.5665 & -0.0039\\
+NDMI & 0.1292 & +0.0107\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item T2M y las coordenadas suman $+3.5819$ unidades logarítmicas.
+  \item El resto de variables completa el desplazamiento desde el valor base hasta la predicción.
+  \item La predicción fue de 365.27 ha frente a 82.95 ha reales.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Interpretación y cautela sobre las coordenadas}
+\begin{itemize}
+  \item Longitud y latitud aparecen como los predictores de mayor impacto global.
+  \item Es posible que las coordenadas estén funcionando como aproximación de condiciones territoriales ausentes.
+  \item Entre esas condiciones podrían estar altitud, pendiente, tipo de vegetación, combustible o accesibilidad.
+  \item Esta interpretación es una hipótesis: el proyecto no incorporó esas variables para comprobarla.
+  \item Por tanto, importancia predictiva no equivale a causalidad.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{LIME: explicación local aproximada}
+\begin{block}{Local Interpretable Model-agnostic Explanations}
+LIME explica una predicción particular construyendo un modelo interpretable sencillo alrededor de la observación que se desea estudiar.
+\end{block}
+\begin{itemize}
+  \item Se aplicó al mismo incendio 472.
+  \item Se utilizó \texttt{LimeTabularExplainer} en modo regresión.
+  \item Se generaron 2,000 perturbaciones alrededor de la observación.
+  \item Se ajustó una aproximación local para identificar reglas y contribuciones.
+  \item A diferencia de SHAP, la explicación depende de las perturbaciones y del vecindario generado.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Resultados de LIME para el incendio 472}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\begin{itemize}
+  \item \texttt{t2m\_max > 21.71}: +0.38.
+  \item \texttt{latitud <= 19.09}: +0.30.
+  \item \texttt{pob\_log <= 10.54}: +0.15.
+  \item \texttt{gwettop\_min <= 0.21}: +0.09.
+  \item \texttt{longitud <= -100.04}: -0.20.
+\end{itemize}
+\column{0.55\textwidth}
+\centering
+\figw{A22_explicabilidad_lime_rf.png}
+\end{columns}
+\nota{La contribución negativa de longitud en LIME no coincide con la contribución positiva de SHAP. Los métodos aproximan el modelo de forma distinta.}
+\end{frame}
+
+\begin{frame}{SHAP y LIME: comparación}
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{SHAP}
+\begin{itemize}
+  \item Descomposición aditiva de la predicción.
+  \item Permite explicación global y local.
+  \item Se utilizó como método principal.
+  \item Las contribuciones se expresan respecto al valor base.
+\end{itemize}
+\column{0.49\textwidth}
+\textbf{LIME}
+\begin{itemize}
+  \item Ajusta una aproximación interpretable cerca de un caso.
+  \item Explica localmente mediante reglas.
+  \item Depende de las perturbaciones generadas.
+  \item Se utilizó como método complementario.
+\end{itemize}
+\end{columns}
+\begin{block}{Lectura del experimento}
+No se espera que las contribuciones coincidan exactamente: ambos métodos responden desde aproximaciones diferentes al comportamiento del modelo.
+\end{block}
+\end{frame}
+
+\begin{frame}{ICE: Individual Conditional Expectation}
+\begin{block}{Idea}
+ICE muestra cómo cambia la predicción de un modelo para una observación concreta cuando se modifica una variable y se mantienen fijas las demás.
+\end{block}
+\begin{itemize}
+  \item Se eligió el incendio 472.
+  \item Se mantuvieron fijas las otras 12 variables.
+  \item Se varió únicamente \texttt{t2m\_max}.
+  \item Se evaluaron 120 valores dentro del rango observado.
+  \item La curva permite examinar la respuesta individual del modelo ante cambios de temperatura.
+\end{itemize}
+\end{frame}
+
+
+%------------------------------------------------------------
+% 12. CONCLUSIONES Y LIMITACIONES
+%------------------------------------------------------------
+\begin{frame}{Conclusiones principales}
+\begin{itemize}
+  \item Se integraron fuentes climatológicas, demográficas, geográficas y de vegetación para construir una matriz por incendio.
+  \item La variable objetivo presenta una distribución muy asimétrica; por ello se modeló $\log(1+\text{hectáreas})$.
+  \item Las correlaciones individuales son débiles y se observaron patrones no lineales por cuartiles.
+  \item Ridge y Lasso no mejoraron de forma sustancial a OLS.
+  \item Huber y RANSAC redujeron el error absoluto logarítmico, pero perdieron capacidad para representar incendios grandes.
+  \item Random Forest obtuvo el mejor resultado en 2025; XGBoost quedó en segundo lugar.
+  \item SHAP identificó longitud, latitud y temperatura como variables de mayor impacto.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Limitaciones del trabajo}
+\begin{itemize}
+  \item \clave{Imágenes sin integrar al modelo}: Sentinel-2 se descargó y validó, pero no se extrajeron embeddings ni características para el entrenamiento.
+  \item \clave{Sin secuencias temporales}: los siete días se resumieron con estadísticos; no se entrenó una LSTM.
+  \item \clave{Variables territoriales ausentes}: faltan pendiente, altitud, combustible, distancia a caminos y tiempos de respuesta.
+  \item \clave{Solo incendios ocurridos}: el modelo estima severidad condicionada a que el incendio ya ocurrió.
+  \item \clave{Ruido en la variable objetivo}: algunas superficies reportadas están redondeadas.
+  \item \clave{Validación cruzada aleatoria}: KFold puede ser optimista al existir orden temporal.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Trabajo futuro}
+\begin{itemize}
+  \item Extraer representaciones de Sentinel-2 mediante modelos de visión y combinarlas con los predictores tabulares.
+  \item Aprovechar los siete rezagos diarios mediante modelos de series de tiempo o LSTM.
+  \item Incorporar variables de terreno, combustible y accesibilidad para comprobar el papel de las coordenadas.
+  \item Realizar validación temporal por años y validación espacial por regiones.
+  \item Evaluar con más temporadas de prueba y distintas semillas.
+  \item Explorar regresión por cuantiles para producir intervalos y clasificación por rangos de tamaño.
+  \item Comparar importancia por permutación y otras técnicas de explicabilidad.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mensaje final}
+\begin{center}
+\vspace{0.7cm}
+{\LARGE\bfseries Random Forest fue el modelo con mejor desempeño en 2025.}\\[0.5cm]
+{\large La ubicación y la temperatura tuvieron el mayor impacto en sus predicciones.}\\[0.5cm]
+{\normalsize Aun así, la dispersión entre la superficie real y la estimada sigue siendo considerable, especialmente en incendios grandes.}
+\vspace{0.8cm}
+
+{\color{IPNguinda}\rule{2cm}{1.5pt}}\\[0.3cm]
+{\Large\bfseries Gracias}
+\end{center}
+\end{frame}
+
+\begin{frame}{Referencias}
+\footnotesize
+\begin{enumerate}
+  \item Baeza Ruiz-Henestrosa, J. (2024). \textit{Modelos de predicción de incendios forestales}. Trabajo Fin de Grado, Universidad de Sevilla.
+  \item Graciano-Luna, J. J., Rodríguez-Flores, F. J. y Corral-Rivas, S. (2023). Modeling forest wildfires at regional scales. \textit{Geofísica Internacional}, 62(3), 563--579.
+  \item Illarionova, S. et al. (2025). Exploration of geo-spatial data and machine learning algorithms for robust wildfire occurrence prediction. \textit{Scientific Reports}, 15.
+  \item Vega-Nieva, D. J. et al. (2018). Developing models to predict the number of fire hotspots from an accumulated fuel dryness index. \textit{Forests}, 9(4), 190.
+  \item Vega-Nieva, D. J. et al. (2024). Autoregressive forecasting of the number of forest fires using an accumulated MODIS-based fuel dryness index. \textit{Forests}, 15(1), 42.
+\end{enumerate}
+\end{frame}
+
+\end{document}

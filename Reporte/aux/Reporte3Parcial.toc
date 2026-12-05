@@ -1,0 +1,10 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{Introducción y objetivo}{3}{0}{1}
+\beamer@sectionintoc {2}{Preparación de los datos}{4}{0}{2}
+\beamer@sectionintoc {3}{Limpieza y validación}{7}{0}{3}
+\beamer@sectionintoc {4}{Pivoteo y partición}{9}{0}{4}
+\beamer@sectionintoc {5}{Análisis exploratorio}{12}{0}{5}
+\beamer@sectionintoc {6}{Modelado}{18}{0}{6}
+\beamer@sectionintoc {7}{Evaluación en 2025}{21}{0}{7}
+\beamer@sectionintoc {8}{Explicabilidad}{23}{0}{8}
+\beamer@sectionintoc {9}{Conclusiones y trabajo futuro}{25}{0}{9}

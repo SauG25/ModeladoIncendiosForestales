@@ -1,0 +1,5 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{Introducción y Objetivo}{3}{0}{1}
+\beamer@sectionintoc {2}{Preparación de Datos}{4}{0}{2}
+\beamer@sectionintoc {3}{Limpieza de Datos}{7}{0}{3}
+\beamer@sectionintoc {4}{Pivoteo de Datos}{9}{0}{4}

@@ -1,0 +1,341 @@
+\documentclass[11pt,spanish,aspectratio=169]{beamer}
+
+%================================================
+% 1. PAQUETES
+%================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pifont}
+\usepackage{amsmath}
+\usepackage{adjustbox}
+
+%================================================
+% 2. PALETA DE COLORES
+%================================================
+\definecolor{IPNguinda}{HTML}{6C1D45}
+\definecolor{negro}{HTML}{171717}
+\definecolor{gris}{HTML}{777777}
+\definecolor{grislineas}{HTML}{D0D0D0}
+
+%================================================
+% 3. CONFIGURACIÓN GENERAL (Tu plantilla)
+%================================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.55cm, text margin right=0.55cm}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=negro}
+\setbeamercolor{frametitle}{fg=negro,bg=white}
+\setbeamerfont{normal text}{size=\small}
+\setbeamerfont{frametitle}{size=\Large, series=\mdseries}
+
+% Viñetas
+\setbeamercolor{itemize item}{fg=negro}
+\setbeamercolor{itemize subitem}{fg=gris}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\tiny\ding{110}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.15ex}{\tiny\ding{108}}}
+
+% Ruta de imágenes
+\graphicspath{{./}{imagenes/}} % Ajusta a tu carpeta real
+
+%================================================
+% 4. LOGOTIPO INSTITUCIONAL
+%================================================
+\newcommand{\LogoIPN}{
+    \IfFileExists{imagenes/logoIPN.png}{
+        \includegraphics[height=0.65cm, keepaspectratio]{imagenes/logoIPN.png}
+    }{
+        {\color{IPNguinda}\bfseries IPN}
+    }
+}
+
+%================================================
+% 5. ENCABEZADO DE DIAPOSITIVAS
+%================================================
+\setbeamertemplate{frametitle}{
+    \vspace{0.12cm}
+    \begin{beamercolorbox}[wd=\paperwidth, ht=0.75cm, dp=0.10cm, leftskip=0.55cm, rightskip=0.55cm]{frametitle}
+        \makebox[\dimexpr\paperwidth-1.10cm\relax][s]{
+            \parbox[c]{0.84\textwidth}{
+                \usebeamerfont{frametitle}
+                \insertframetitle
+            }
+            \hfill
+            \raisebox{-0.1cm}{\LogoIPN}
+        }
+    \end{beamercolorbox}
+    \vspace{0.05cm}
+    {\color{negro}\hrule height 0.5pt}
+    \vspace{0.18cm}
+}
+
+%================================================
+% 6. PIE DE PÁGINA GUINDA
+%================================================
+\setbeamercolor{author in head/foot}{bg=IPNguinda, fg=white}
+\setbeamertemplate{footline}{
+    \begin{beamercolorbox}[wd=\paperwidth, ht=3.4ex, dp=1.2ex, leftskip=0.55cm, rightskip=0.55cm]{author in head/foot}
+        \scriptsize
+        \color{white}
+        \makebox[\dimexpr\paperwidth-1.10cm\relax][s]{
+            \makebox[0.28\textwidth][l]{IPN -- UPIIT}
+            \makebox[0.47\textwidth][c]{Predicción de Incendios Forestales}
+            \makebox[0.25\textwidth][r]{\insertframenumber/\inserttotalframenumber}
+        }
+    \end{beamercolorbox}
+}
+
+%================================================
+% 7. DATOS DEL DOCUMENTO
+%================================================
+\title[Incendios Forestales]{Predicción de hectáreas quemadas en incendios forestales}
+\author[Espinosa, Quiroz y Rosete]{Saúl Gael Espinosa Tlatelpa \and Jessica Quiroz García \and Jimena Rosete Flores}
+\institute[IPN -- UPIIT]{Instituto Politécnico Nacional\\ Unidad Profesional Interdisciplinaria de Ingeniería Campus Tlaxcala}
+\date{2026}
+
+%================================================
+% INICIO DEL DOCUMENTO
+%================================================
+\begin{document}
+
+% --- PORTADA ---
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        \fill[IPNguinda] (current page.north west) rectangle ([yshift=-0.12cm]current page.north east);
+    \end{tikzpicture}
+    \vspace{0.55cm}
+    \begin{columns}[c]
+        \column{0.18\textwidth}
+        \centering \LogoIPN
+        \column{0.64\textwidth}
+        \centering
+        {\small\bfseries INSTITUTO POLITÉCNICO NACIONAL}\\
+        \vspace{0.10cm}
+        {\footnotesize Unidad Profesional Interdisciplinaria de Ingeniería Campus Tlaxcala}\\
+        \vspace{0.12cm}
+        {\scriptsize\color{gris} Metodología de la investigación y divulgación científica}
+        \column{0.18\textwidth}
+        \centering {\color{IPNguinda}\rule{1pt}{1.2cm}}
+    \end{columns}
+    \vspace{1.1cm}
+    \begin{center}
+        {\color{IPNguinda}\rule{1.5cm}{1.5pt}}
+        \vspace{0.35cm}\\
+        {\LARGE\bfseries Predicción de hectáreas quemadas en\\ incendios forestales del Estado de México}
+        \vspace{0.35cm}\\
+        {\color{IPNguinda}\rule{1.5cm}{1.5pt}}
+    \end{center}
+    \vspace{0.85cm}
+    \begin{center}
+        {\small\bfseries Presentan}\\
+        \vspace{0.18cm}
+        {\footnotesize Saúl Gael Espinosa Tlatelpa \quad | \quad Jessica Quiroz García \quad | \quad Jimena Rosete Flores}
+    \end{center}
+    \vfill
+    \begin{center}
+        {\scriptsize\color{gris} Tlaxcala, México -- 2026}
+    \end{center}
+\end{frame}
+
+% --- CONTENIDO ---
+\begin{frame}{Contenido}
+    \tableofcontents
+\end{frame}
+
+%================================================
+% SECCIÓN 1: INTRODUCCIÓN Y OBJETIVO
+%================================================
+\section{Introducción y Objetivo}
+
+\begin{frame}{Objetivo del Proyecto}
+    \justifying
+    Predecir las hectáreas quemadas ($\log(2+\text{total\_hectareas})$) de cada incendio en el Estado de México.
+    
+    \vspace{0.4cm}
+    \textbf{Variables a utilizar:}
+    \begin{itemize}
+        \item Clima de los 7 días previos.
+        \item Demografía y ubicación espacial.
+        \item Imágenes satelitales previas (Sentinel-2).
+    \end{itemize}
+
+    \vspace{0.4cm}
+    \begin{block}{Justificación}
+        El Estado de México es la entidad con el mayor número de registros de incendios a nivel nacional según CONAFOR.
+    \end{block}
+\end{frame}
+
+%================================================
+% SECCIÓN 2: PREPARACIÓN DE DATOS
+%================================================
+\section{Preparación de Datos}
+
+\begin{frame}{Arquitectura y Fuentes de Datos}
+    \begin{columns}[c]
+        \column{0.45\textwidth}
+        \justifying
+        \textbf{Fuentes oficiales:}
+        \begin{itemize}
+            \item CONAFOR (Incendios)
+            \item NASA POWER (Clima)
+            \item INEGI (Demografía)
+            \item Google Earth Engine (Imágenes)
+        \end{itemize}
+        \vspace{0.3cm}
+        Se recabaron \textbf{3,807 incendios} (2022-2025) de un registro original de 12,703 (2015-2025).
+        
+        \column{0.55\textwidth}
+        \centering
+        % Imagen del flujo
+        \includegraphics[width=\textwidth]{A1_Arquitectura.png}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Diagrama Entidad-Relación}
+    \centering
+    \includegraphics[width=0.85\textwidth]{A2_diagrama_er.png}
+    \vspace{0.2cm}
+    
+    \footnotesize La base de modelado integra 6 entidades clave (incendios, clima, daños, demografía, entre otras).
+\end{frame}
+
+% --- Diapositiva con tabla y ejemplo de imagen ---
+\begin{frame}{Datos Tabulares y de Imagen}
+    \begin{columns}[T]
+        \column{0.55\textwidth}
+        \small
+        \textbf{1. Climatología (NASA POWER)}\\
+        Variables con rezago de 7 días previos al incendio (194,156 registros iniciales).
+        
+        \vspace{0.3cm}
+        \textbf{2. Imágenes (Sentinel-2)}\\
+        Recortes de \(128\times128\) px (aprox. \(1.3\times1.3\) km). 5 bandas espectrales a 10m de resolución.
+        
+        \column{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{A3_ejemplo.png}\\
+        \vspace{0.1cm}
+        \scriptsize Ejemplo de recorte: Color natural (izq) e Infrarrojo (der).
+    \end{columns}
+\end{frame}
+
+%================================================
+% SECCIÓN 3: LIMPIEZA DE DATOS
+%================================================
+\section{Limpieza de Datos}
+
+% --- Diapositiva juntando A4 y A5 ---
+\begin{frame}{Limpieza: Climatología y Hectáreas}
+    \begin{columns}[c]
+        \column{0.5\textwidth}
+        \centering
+        \textbf{Climatología}\\
+        \vspace{0.2cm}
+        \includegraphics[width=\textwidth]{A4_ETL_climatica.png}\\
+        \vspace{0.2cm}
+        \scriptsize \justifying Se conservan los valores atípicos (eventos extremos reales) para evaluarlos en el análisis.
+        
+        \column{0.5\textwidth}
+        \centering
+        \textbf{Superficie Quemada (Hectáreas)}\\
+        \vspace{0.2cm}
+        \includegraphics[width=\textwidth]{A5_ETL_hectareas.png}\\
+        \vspace{0.2cm}
+        \scriptsize \justifying Asimetría positiva extrema. Se aplicará transformación $\log(1+x)$ en el pipeline para evitar sesgos.
+    \end{columns}
+\end{frame}
+
+% --- Diapositiva juntando A6 y A7 ---
+\begin{frame}{Limpieza: Validación Espacial y de Imágenes}
+    \begin{columns}[c]
+        \column{0.5\textwidth}
+        \centering
+        \textbf{Validación Espacial}\\
+        \vspace{0.2cm}
+        \includegraphics[width=\textwidth]{A6_ETL_mapa.png}\\
+        \vspace{0.2cm}
+        \scriptsize \justifying El 98\% de los incendios caen dentro del Estado. La población influye en la interfaz urbano-forestal.
+        
+        \column{0.5\textwidth}
+        \centering
+        \textbf{Auditoría de Imágenes}\\
+        \vspace{0.2cm}
+        \includegraphics[width=\textwidth]{A7_ETL_imagenes.png}\\
+        \vspace{0.2cm}
+        \scriptsize \justifying Se descartaron 221 imágenes por nubosidad o vacíos. Quedan 3,586 imágenes válidas (94.2\%).
+    \end{columns}
+\end{frame}
+
+%================================================
+% SECCIÓN 4: PIVOTEO Y RESULTADOS PRELIMINARES
+%================================================
+\section{Pivoteo de Datos}
+
+\begin{frame}{Resumen de la Ventana de 7 Días}
+    \begin{columns}[T]
+        \column{0.4\textwidth}
+        \justifying
+        Para evitar 49 columnas correlacionadas, se resumió el clima aplicando el operador físico que mejor describe el fenómeno:
+        \vspace{0.3cm}
+        \begin{itemize}
+            \item \textbf{MAX:} Temperatura y viento.
+            \item \textbf{MIN:} Humedad.
+            \item \textbf{SUM:} Lluvia acumulada.
+            \item \textbf{MEDIAN:} Evapotranspiración.
+        \end{itemize}
+        \vspace{0.3cm}
+        \footnotesize \textbf{Partición:} 2022-2024 (Entrenamiento, $n=2,832$) / 2025 (Prueba, $n=754$).
+
+        \column{0.6\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{tabla_pivoteo.png} % NOTA: Ver recomendación abajo
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Próximos Pasos}
+    \begin{itemize}
+        \item Análisis Exploratorio de Datos (EDA) de las 13 variables predictoras finales.
+        \item Entrenamiento de modelos de regresión (Machine Learning).
+        \item Evaluación del error (MSE, MAE) sobre el conjunto de prueba (2025).
+        \item Extracción de características de las imágenes Sentinel-2 (CNN) para integrarlas al modelo tabular.
+    \end{itemize}
+    
+    \vfill
+    \begin{center}
+        {\color{IPNguinda}\rule{1.5cm}{1.5pt}}\\
+        \vspace{0.2cm}
+        {\large \textbf{¡Gracias por su atención!}}
+    \end{center}
+\end{frame}
+
+
+En esta parte aclarar el pivoteo de los datos es decir mediante al estados del y especificar, los metodos que se pensaron aplicar 
+decir como se pivotearon los datos, ya que basicamente se tomaron dependiendo de la variable climatica, maximos minimos pero resaltar que se tomo esa decisiones
+segun el estado del arte 
+
+Diapositiva EDA
+
+/home/saul/ModeladoIncendiosForestales/Reporte/A8_EDA_histogramas.png
+
+/home/saul/ModeladoIncendiosForestales/Reporte/A9_EDA_Pearson.png
+
+Aqui poner las dos juntas(Correlacion y VIF) aclarar tambien que a las variables temporales se utlizo cos sen para capturar la estacionalidad 
+
+/home/saul/ModeladoIncendiosForestales/Reporte/A10_Correlacion.png
+
+/home/saul/ModeladoIncendiosForestales/Reporte/A11_EDA_VIF.png
+
+
+/home/saul/ModeladoIncendiosForestales/Reporte/A12_EDA_boxPlot.png
+
+\end{document}
